@@ -12,9 +12,9 @@ Documentation of upcycling an old laptop into an Ubuntu server for DevOps and Cy
 | **OS** | Ubuntu Server | Kernel 7.0.0-56-generic |
 
 ## Network Topology
-[Main Router] 
-       │ (LAN)
-\[Room Access Point] 
-       │ (LAN/Wi-Fi)
-       ├── [acerlaptop Server] (LAN, Static IP via DHCP Reservation)
-       └── [Client Devices] (Desktop PC and ThinkPad Laptop)
+```mermaid
+flowchart TD
+    R["Main Router"] -->|LAN - AP Mode| AP["Room Access Point"]
+    AP -->|LAN / DHCP Reservation| S["acerlaptop Server"]
+    AP -->|LAN / Wi-Fi| C["Client Devices (Desktop PC & ThinkPad X13)"]
+```
